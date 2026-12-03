@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>mycomoletelife</title>
+<!-- ✦ 浏览器标签小图标（favicon）：换图时改 href ✦ -->
+<link rel="icon" type="image/png" href="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Sdwvbl25zotK6XxMzmxclrtenvf">
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Dancing+Script:wght@600;700&family=Noto+Serif+SC:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Gothic+A1:wght@300;400;700&display=swap">
 <style>
   /* ========== 配色 ========== */
@@ -132,6 +134,18 @@
   }
   .panel-inner p{font-size:14.5px;}
   .panel-inner .note{margin-top:10px;font-size:12.5px;color:var(--ink-soft);letter-spacing:.05em;}
+
+  /* 上图下文？不：文字在上、图片在下居中 */
+  .stack-panel{display:flex;flex-direction:column;align-items:center;gap:12px;}
+  .stack-text{width:100%;text-align:center;}
+  .stack-img{
+    width:60%;max-width:280px;height:160px;object-fit:cover;
+    border-radius:12px;border:1.5px dashed var(--pink-line);
+  }
+  .stack-panel .note{margin-top:2px;}
+  @media (max-width:560px){
+    .stack-img{width:100%;height:180px;}
+  }
   .mini-ph{
     margin-top:12px;height:76px;border:2px dashed var(--pink-line);border-radius:12px;
     background:#fff;display:flex;align-items:center;justify-content:center;
@@ -226,15 +240,27 @@
 
   /* ===== 合并分组：前段（内容 / 图片按下面配置） ===== */
   const groups = [
-    { start:2008, end:2011, body:"内容待定", showImg:false, small:true }, // 二〇〇八—二〇一一：内容待定
+    { start:2008, end:2011, body:"", showImg:false, small:true, img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/UnSvbJ1LLoSsl7xhOzWcnk4onJe" },
+    { start:2012, end:2014, body:"", showImg:false, small:true }, // 二〇一二—二〇一四：合并卡片，字号同 2008–2011
   ];
 
   function rangeLabel(s,e){ return s===e ? toChineseYear(s) : toChineseYear(s)+" — "+toChineseYear(e); }
   function rangeAd(s,e){ return s===e ? String(s) : s+"–"+e; }
 
-  function makeCard({ start, end, body, showImg, small }){
+  function makeCard({ start, end, body, showImg, small, img }){
     const item = document.createElement("section");
     item.className = "year-item" + (small ? " small-card" : "");
+    const inner = img
+      ? `<div class="panel-inner stack-panel">
+           ${body ? `<div class="stack-text"><p>${body}</p></div>` : ""}
+           <img class="stack-img" src="${img}" alt="回忆图片">
+           <div class="note">— ${rangeLabel(start,end)} · ${rangeAd(start,end)} —</div>
+         </div>`
+      : `<div class="panel-inner">
+           ${body ? `<p>${body}</p>` : ""}
+           ${showImg ? `<div class="mini-ph">这里可以放一张小图</div>` : ""}
+           <div class="note">— ${rangeLabel(start,end)} · ${rangeAd(start,end)} —</div>
+         </div>`;
     item.innerHTML = `
       <div class="tag">♡ ${rangeLabel(start,end)} ♡</div>
       <div class="year-label" role="button" tabindex="0" aria-expanded="false">
@@ -243,21 +269,27 @@
         <span class="ad">${rangeAd(start,end)}</span>
         <span class="arrow">▶</span>
       </div>
-      <div class="panel">
-        <div class="panel-inner">
-          ${body ? `<p>${body}</p>` : ""}
-          ${showImg ? `<div class="mini-ph">这里可以放一张小图</div>` : ""}
-          <div class="note">— ${rangeLabel(start,end)} · ${rangeAd(start,end)} —</div>
-        </div>
-      </div>`;
+      <div class="panel">${inner}</div>`;
     timeline.appendChild(item);
     bindInteraction(item);
   }
 
   groups.forEach(g => makeCard(g));
 
-  /* ===== 后段 2012–2026 单年份（需要再合并 / 删内容可继续改） ===== */
-  for(let y = 2012; y <= 2026; y++){
+  /* 2015–2016 合并：动漫拼图 + 文字（小字号） */
+  makeCard({ start:2015, end:2016, body:"这是我当时喜欢的动漫", showImg:false, small:true, img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/OUE2bWKknoLcSPx5bXNc9zHQnPf" });
+
+  /* 2017–2018 合并：动漫拼图 + 文字（小字号） */
+  makeCard({ start:2017, end:2018, body:"这是我当时比较迷恋的东西，然后其中有一个已经凉凉了。", showImg:false, small:true, img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ZRdcbIlidoB0Q5xNk1pckyKZnQh" });
+
+  /* 2019：明日方舟截图 + 文字 */
+  makeCard({ start:2019, end:2019, body:"当年比较迷恋的，好像只有明日方舟了。", showImg:false, img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LkPobYOTHoK6lhxoeLtctBn6nld" });
+
+  /* 2020：图 + 文字 */
+  makeCard({ start:2020, end:2020, body:"当时喜欢的是 A3、Promare、Idolish7、偶像梦幻祭、催眠麦克风还有扭曲仙境。", showImg:false, img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Z4DVbdpzOoy44QxUqw1csAgYnmg" });
+
+  /* ===== 后段 2021–2026 单年份 ===== */
+  for(let y = 2021; y <= 2026; y++){
     makeCard({ start:y, end:y, body: memories[y] || "这一年还没有写下回忆……", showImg:true });
   }
 
